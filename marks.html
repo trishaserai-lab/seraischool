@@ -1,0 +1,343 @@
+<html>
+<head>
+  <title>Marks | The Serai School</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .marks-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 40px;
+    }
+
+    .marks-container {
+      width: 100%;
+      max-width: 950px;
+      text-align: center;
+      padding: 35px;
+      border: 2px solid black;
+      border-radius: 28px;
+      background-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .marks-container h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .marks-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .student-input {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .student-input label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .student-input input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid black;
+      border-radius: 16px;
+      font-size: 1rem;
+      background-color: rgba(255, 255, 255, 0.7);
+      outline: none;
+    }
+
+    .student-input input:focus,
+    .marks-table input:focus {
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    .marks-table th,
+    .marks-table td {
+      border: 2px solid black;
+      padding: 14px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .marks-table th {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .marks-table input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid black;
+      border-radius: 12px;
+      font-size: 1rem;
+      background-color: rgba(255, 255, 255, 0.75);
+      outline: none;
+      text-align: center;
+    }
+
+    .marks-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .small-btn {
+      padding: 10px 18px;
+      min-width: auto;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 2px solid black;
+      color: black;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .small-btn:hover {
+      background-color: #fefeff;
+      color: var(--dark-blue);
+      transform: translateY(-3px);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 25px;
+      border: 2px solid black;
+      border-radius: 22px;
+      background-color: rgba(255, 255, 255, 0.28);
+      text-align: left;
+    }
+
+    .result-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .result-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .result-summary div {
+      padding: 14px 16px;
+      border: 2px solid black;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.4);
+      font-size: 1rem;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .result-table th,
+    .result-table td {
+      border: 2px solid black;
+      padding: 12px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .marks-container {
+        padding: 22px;
+      }
+
+      .marks-container h1 {
+        font-size: 2.2rem;
+      }
+
+      .result-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .marks-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-btn,
+      .small-btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="school-logo.png" alt="The Serai School Logo" />
+      <span style="color: black;">The Serai School</span>
+    </div>
+  </header>
+
+  <main class="marks-page">
+    <section class="marks-container">
+      <h1>Marks Management</h1>
+      <p class="marks-subtitle">Enter subject marks and calculate the result instantly.</p>
+
+      <div class="student-input">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter student name" />
+      </div>
+
+      <table class="marks-table" id="marksTable">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks (Out of 100)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="Enter subject" /></td>
+            <td><input type="number" min="0" max="100" placeholder="Enter marks" /></td>
+            <td><button type="button" class="small-btn" onclick="removeRow(this)">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="marks-actions">
+        <button type="button" class="nav-btn" onclick="addRow()">Add Subject</button>
+        <button type="button" class="nav-btn" onclick="calculateResult()">Calculate Result</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <h2>Student Result</h2>
+
+        <div class="result-summary">
+          <div><strong>Name:</strong> <span id="resultStudentName"></span></div>
+          <div><strong>Total:</strong> <span id="totalMarks"></span></div>
+          <div><strong>Percentage:</strong> <span id="percentage"></span>%</div>
+          <div><strong>Grade:</strong> <span id="grade"></span></div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody id="resultTableBody"></tbody>
+        </table>
+      </div>
+
+      <a href="index.html" class="back-link nav-btn">Back to Home</a>
+    </section>
+  </main>
+
+  <script>
+    function addRow() {
+      const tbody = document.querySelector("#marksTable tbody");
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td><input type="text" placeholder="Enter subject" /></td>
+        <td><input type="number" min="0" max="100" placeholder="Enter marks" /></td>
+        <td><button type="button" class="small-btn" onclick="removeRow(this)">Remove</button></td>
+      `;
+
+      tbody.appendChild(row);
+    }
+
+    function removeRow(button) {
+      const tbody = document.querySelector("#marksTable tbody");
+
+      if (tbody.rows.length > 1) {
+        button.closest("tr").remove();
+      } else {
+        alert("At least one subject is required.");
+      }
+    }
+
+    function getGrade(percentage) {
+      if (percentage >= 90) return "A";
+      if (percentage >= 80) return "B";
+      if (percentage >= 70) return "C";
+      if (percentage >= 60) return "D";
+      return "F";
+    }
+
+    function calculateResult() {
+      const studentName = document.getElementById("studentName").value.trim();
+      const rows = document.querySelectorAll("#marksTable tbody tr");
+      const resultTableBody = document.getElementById("resultTableBody");
+
+      let totalObtained = 0;
+      let subjectCount = 0;
+
+      resultTableBody.innerHTML = "";
+
+      for (const row of rows) {
+        const subject = row.cells[0].querySelector("input").value.trim();
+        const marksInput = row.cells[1].querySelector("input").value.trim();
+        const marks = parseFloat(marksInput);
+
+        if (!subject || marksInput === "") {
+          alert("Please fill in all subject names and marks.");
+          return;
+        }
+
+        if (isNaN(marks) || marks < 0 || marks > 100) {
+          alert("Marks must be between 0 and 100.");
+          return;
+        }
+
+        totalObtained += marks;
+        subjectCount++;
+
+        const resultRow = document.createElement("tr");
+        resultRow.innerHTML = `
+          <td>${subject}</td>
+          <td>${marks}</td>
+        `;
+        resultTableBody.appendChild(resultRow);
+      }
+
+      const totalMax = subjectCount * 100;
+      const percentage = ((totalObtained / totalMax) * 100).toFixed(2);
+      const grade = getGrade(Number(percentage));
+
+      document.getElementById("resultStudentName").textContent = studentName || "N/A";
+      document.getElementById("totalMarks").textContent = totalObtained + " / " + totalMax;
+      document.getElementById("percentage").textContent = percentage;
+      document.getElementById("grade").textContent = grade;
+
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
